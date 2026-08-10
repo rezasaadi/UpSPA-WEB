@@ -1,0 +1,8 @@
+pattern,flow,success,failure_reason
+registration,registration,True,
+standard-login,authentication,True,
+modal-login,authentication,True,
+dynamic-login,authentication,True,
+multi-step-login,authentication,False,FIELD_NOT_DETECTED
+controlled-input-login,authentication,True,
+password-update,site_password_update,True,

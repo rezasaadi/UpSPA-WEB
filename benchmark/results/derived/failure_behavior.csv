@@ -1,0 +1,9 @@
+case,flow,runs,successes,failures,success_rate,p50_ms,p95_ms
+failure-normal,authentication,5,5,0,1.0,167.5,280.2599999964237
+failure-sp3-delayed-250ms,authentication,5,5,0,1.0,679.3000000119209,712.0799999833107
+failure-sp3-timeout,authentication,5,5,0,1.0,20181.09999999404,20204.719999998808
+failure-sp3-unavailable,authentication,5,5,0,1.0,152.59999999403954,178.44000000953673
+failure-sp3-unavailable,master_password_update,5,5,0,1.0,202.19999998807907,229.48000000119208
+failure-sp3-unavailable,registration,5,5,0,1.0,197.69999998807907,360.09999999999997
+failure-sp3-unavailable,setup,5,5,0,1.0,67.69999998807907,152.03999999165535
+failure-sp3-unavailable,site_password_update,5,5,0,1.0,253.2999999821186,301.9200000107288

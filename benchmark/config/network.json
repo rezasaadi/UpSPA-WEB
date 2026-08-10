@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "latency_values_are": "round_trip_time",
+  "profiles": {
+    "LOCAL": { "rtt_ms": 0, "jitter_ms": 0, "bandwidth_mbps": null },
+    "LAN_EMULATED": { "rtt_ms": 2, "jitter_ms": 0, "bandwidth_mbps": 1000 },
+    "WAN_EMULATED": { "rtt_ms": 60, "jitter_ms": 4, "bandwidth_mbps": 50 }
+  },
+  "sensitivity_rtt_ms": [0, 10, 30, 60, 100, 150],
+  "emulator": "Toxiproxy 2.12.0",
+  "method": "Half of target RTT and jitter is applied to each upstream and downstream direction. Bandwidth is applied symmetrically in each direction.",
+  "status": "CONFIGURED",
+  "note": "The LAN-like RTT is 2 ms because Toxiproxy latency attributes have millisecond resolution. These are controlled emulation profiles, not measurements of a real LAN or WAN."
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-08-09T22:08:05.183926+00:00",
+  "source_commit": "7580597b148895ae1816561d1966ed8a2039d425",
+  "source_branch": "publication-snapshot",
+  "working_tree_clean": false,
+  "extension_version": "0.1.0",
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "architecture": "AMD64"
+  },
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "memory_bytes": 34048163840,
+  "browser": {
+    "installed_chrome": "151.0.7922.108",
+    "benchmark_chromium": "151.0.7922.34"
+  },
+  "toolchains": {
+    "python": "3.12.13",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "node": "24.14.0",
+    "go_host": null,
+    "go_build_image": "golang:1.25-alpine",
+    "docker": "Docker version 29.2.0, build 0b9d198"
+  },
+  "deployment": "controlled local distributed deployment",
+  "sp_configuration": {
+    "n_sp": 3,
+    "t_sp": 2,
+    "all_sp_online": true,
+    "sp_endpoints": [
+      {
+        "id": 1,
+        "base_url": "http://localhost:8081"
+      },
+      {
+        "id": 2,
+        "base_url": "http://localhost:8082"
+      },
+      {
+        "id": 3,
+        "base_url": "http://localhost:8083"
+      }
+    ],
+    "ls_url": "http://localhost:3000"
+  },
+  "benchmark_configuration": {
+    "schema_version": 1,
+    "primary_configuration": {
+      "n_sp": 3,
+      "t_sp": 2,
+      "all_sp_online": true,
+      "sp_endpoints": [
+        {
+          "id": 1,
+          "base_url": "http://localhost:8081"
+        },
+        {
+          "id": 2,
+          "base_url": "http://localhost:8082"
+        },
+        {
+          "id": 3,
+          "base_url": "http://localhost:8083"
+        }
+      ],
+      "ls_url": "http://localhost:3000"
+    },
+    "runs": {
+      "warmup": 5,
+      "measured": 30
+    },
+    "flows": [
+      "setup",
+      "registration",
+      "authentication",
+      "site_password_update",
+      "master_password_update"
+    ],
+    "modes": [
+      "UPSPA",
+      "LOCAL_BASELINE"
+    ],
+    "network_mode": "LOCAL",
+    "request_timeout_ms": 10000
+  },
+  "network_emulation_configuration": {
+    "schema_version": 1,
+    "latency_values_are": "round_trip_time",
+    "profiles": {
+      "LOCAL": {
+        "rtt_ms": 0,
+        "jitter_ms": 0,
+        "bandwidth_mbps": null
+      },
+      "LAN_EMULATED": {
+        "rtt_ms": 2,
+        "jitter_ms": 0,
+        "bandwidth_mbps": 1000
+      },
+      "WAN_EMULATED": {
+        "rtt_ms": 60,
+        "jitter_ms": 4,
+        "bandwidth_mbps": 50
+      }
+    },
+    "sensitivity_rtt_ms": [
+      0,
+      10,
+      30,
+      60,
+      100,
+      150
+    ],
+    "emulator": "Toxiproxy 2.12.0",
+    "method": "Half of target RTT and jitter is applied to each upstream and downstream direction. Bandwidth is applied symmetrically in each direction.",
+    "status": "CONFIGURED",
+    "note": "The LAN-like RTT is 2 ms because Toxiproxy latency attributes have millisecond resolution. These are controlled emulation profiles, not measurements of a real LAN or WAN."
+  },
+  "raw_result_manifest_sha256": "711a35a760786c50c922de3988454b3194726112d52704599e0526be4154088a"
+}

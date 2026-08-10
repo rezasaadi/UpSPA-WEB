@@ -1,0 +1,11 @@
+.DS_Store
+.profiles/
+node_modules/
+packages/extension/dist/
+packages/upspa-js/dist/
+packages/upspa-js/wasm-pkg/
+reproduction-results/
+target/
+*.log
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+.git
+.profiles
+benchmark/results
+node_modules
+packages/extension/dist
+packages/upspa-js/dist
+packages/upspa-js/wasm-pkg
+reproduction-results
+target

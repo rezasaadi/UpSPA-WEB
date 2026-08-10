@@ -1,0 +1,22 @@
+{
+  "name": "upspa-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "upspa-js": "file:../upspa-js"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^1.0.14",
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.6.3",
+    "vite": "2.9.18",
+    "vite-plugin-wasm": "^3.5.0",
+    "vitest": "4.1.10"
+  }
+}

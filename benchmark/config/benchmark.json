@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "primary_configuration": {
+    "n_sp": 3,
+    "t_sp": 2,
+    "all_sp_online": true,
+    "sp_endpoints": [
+      { "id": 1, "base_url": "http://localhost:8081" },
+      { "id": 2, "base_url": "http://localhost:8082" },
+      { "id": 3, "base_url": "http://localhost:8083" }
+    ],
+    "ls_url": "http://localhost:3000"
+  },
+  "runs": {
+    "warmup": 5,
+    "measured": 30
+  },
+  "flows": [
+    "setup",
+    "registration",
+    "authentication",
+    "site_password_update",
+    "master_password_update"
+  ],
+  "modes": ["UPSPA", "LOCAL_BASELINE"],
+  "network_mode": "LOCAL",
+  "request_timeout_ms": 10000
+}

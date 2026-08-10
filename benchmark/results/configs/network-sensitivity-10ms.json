@@ -1,0 +1,131 @@
+{
+  "emulator": {
+    "version": "2.12.0"
+  },
+  "target_rtt_ms": 10,
+  "target_jitter_ms": 0,
+  "bandwidth_mbps": null,
+  "applied_one_way_latency_ms": 5,
+  "applied_one_way_jitter_ms": 0,
+  "disabled_proxy": null,
+  "delayed_proxy_only": null,
+  "timeout_proxy": null,
+  "proxies": {
+    "ls": {
+      "name": "ls",
+      "listen": "[::]:13000",
+      "upstream": "ls1:3000",
+      "enabled": true,
+      "Logger": {},
+      "toxics": [
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_upstream",
+          "type": "latency",
+          "stream": "upstream",
+          "toxicity": 1
+        },
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_downstream",
+          "type": "latency",
+          "stream": "downstream",
+          "toxicity": 1
+        }
+      ]
+    },
+    "sp1": {
+      "name": "sp1",
+      "listen": "[::]:18081",
+      "upstream": "sp1:8080",
+      "enabled": true,
+      "Logger": {},
+      "toxics": [
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_upstream",
+          "type": "latency",
+          "stream": "upstream",
+          "toxicity": 1
+        },
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_downstream",
+          "type": "latency",
+          "stream": "downstream",
+          "toxicity": 1
+        }
+      ]
+    },
+    "sp2": {
+      "name": "sp2",
+      "listen": "[::]:18082",
+      "upstream": "sp2:8080",
+      "enabled": true,
+      "Logger": {},
+      "toxics": [
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_upstream",
+          "type": "latency",
+          "stream": "upstream",
+          "toxicity": 1
+        },
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_downstream",
+          "type": "latency",
+          "stream": "downstream",
+          "toxicity": 1
+        }
+      ]
+    },
+    "sp3": {
+      "name": "sp3",
+      "listen": "[::]:18083",
+      "upstream": "sp3:8080",
+      "enabled": true,
+      "Logger": {},
+      "toxics": [
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_upstream",
+          "type": "latency",
+          "stream": "upstream",
+          "toxicity": 1
+        },
+        {
+          "attributes": {
+            "latency": 5,
+            "jitter": 0
+          },
+          "name": "latency_downstream",
+          "type": "latency",
+          "stream": "downstream",
+          "toxicity": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UpSPA-Web benchmark run",
+  "type": "object",
+  "required": [
+    "schema_version", "experiment_id", "run_id", "trace_id", "timestamp",
+    "system", "flow", "site", "network_mode", "n_sp", "t_sp", "warmup",
+    "success", "e2e_ms", "events"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "integer", "minimum": 1 },
+    "trace_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "system": { "enum": ["UPSPA", "LOCAL_BASELINE"] },
+    "flow": { "enum": ["setup", "registration", "authentication", "site_password_update", "master_password_update"] },
+    "site": { "type": "string" },
+    "network_mode": { "type": "string" },
+    "n_sp": { "type": "integer", "minimum": 0 },
+    "t_sp": { "type": "integer", "minimum": 0 },
+    "warmup": { "type": "boolean" },
+    "success": { "type": "boolean" },
+    "e2e_ms": { "type": "number", "minimum": 0 },
+    "failure_reason": { "type": ["string", "null"] },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "monotonic_ms"],
+        "properties": {
+          "name": { "type": "string" },
+          "monotonic_ms": { "type": "number" },
+          "data": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}

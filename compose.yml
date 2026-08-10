@@ -1,0 +1,96 @@
+name: upspa-web
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: upspa
+      POSTGRES_PASSWORD: upspa
+      POSTGRES_DB: upspa
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./scripts/oracle/init_postgres.sql:/docker-entrypoint-initdb.d/001-init-postgres.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U upspa -d upspa"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  sp1:
+    build:
+      context: .
+      dockerfile: docker/oracle/sp.Dockerfile
+    environment:
+      DATABASE_URL: postgres://upspa:upspa@postgres:5432/upspa1?sslmode=disable
+      SP_ID: "1"
+      PORT: "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  sp2:
+    build:
+      context: .
+      dockerfile: docker/oracle/sp.Dockerfile
+    environment:
+      DATABASE_URL: postgres://upspa:upspa@postgres:5432/upspa2?sslmode=disable
+      SP_ID: "2"
+      PORT: "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  sp3:
+    build:
+      context: .
+      dockerfile: docker/oracle/sp.Dockerfile
+    environment:
+      DATABASE_URL: postgres://upspa:upspa@postgres:5432/upspa3?sslmode=disable
+      SP_ID: "3"
+      PORT: "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ls:
+    build:
+      context: .
+      dockerfile: docker/oracle/login-server.Dockerfile
+    environment:
+      PORT: "3000"
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    environment:
+      LOG_LEVEL: warn
+    depends_on:
+      - sp1
+      - sp2
+      - sp3
+      - ls
+
+  benchmark:
+    profiles: ["benchmark"]
+    build:
+      context: .
+      dockerfile: docker/benchmark.Dockerfile
+    environment:
+      HEADLESS: "1"
+      LS_BASE_URL: http://ls:3000
+      SP_ENDPOINTS_JSON: '[{"id":1,"baseUrl":"http://sp1:8080"},{"id":2,"baseUrl":"http://sp2:8080"},{"id":3,"baseUrl":"http://sp3:8080"}]'
+      TOXIPROXY_API: http://toxiproxy:8474
+      PROXY_LS_BASE_URL: http://toxiproxy:13000
+      PROXY_SP_ENDPOINTS_JSON: '[{"id":1,"baseUrl":"http://toxiproxy:18081"},{"id":2,"baseUrl":"http://toxiproxy:18082"},{"id":3,"baseUrl":"http://toxiproxy:18083"}]'
+      UPSPA_SOURCE_COMMIT: ${UPSPA_SOURCE_COMMIT:-unrecorded}
+    volumes:
+      - ./reproduction-results:/workspace/benchmark/results
+    shm_size: 1gb
+    depends_on:
+      - sp1
+      - sp2
+      - sp3
+      - ls
+      - toxiproxy
+
+volumes:
+  postgres-data:

@@ -1,0 +1,6 @@
+experiment_id,flow,runs,sp_requests_p50,sp_responses_p50,ls_requests_p50,ls_responses_p50,sp_sent_bytes_p50,sp_received_bytes_p50,ls_sent_bytes_p50,ls_received_bytes_p50,total_bytes_p50,sp_network_stages_p50,ls_network_stages_p50,retries_p50
+communication-complete,authentication,30,7.0,7.0,1.0,1.0,336.0,1134.0,85.0,1022.0,2577.0,3.0,1.0,0.0
+communication-complete,registration,30,7.0,7.0,1.0,1.0,930.0,561.0,149.0,1081.0,2721.0,3.0,1.0,0.0
+communication-complete,site_password_update,30,10.0,10.0,1.0,1.0,756.0,1166.0,213.0,1101.0,3236.0,4.0,1.0,0.0
+local-primary,master_password_update,30,7.0,7.0,0.0,0.0,1722.0,562.0,0.0,0.0,2284.0,3.0,0.0,0.0
+local-primary,setup,30,3.0,3.0,0.0,0.0,1131.0,36.0,0.0,0.0,1167.0,1.0,0.0,0.0
